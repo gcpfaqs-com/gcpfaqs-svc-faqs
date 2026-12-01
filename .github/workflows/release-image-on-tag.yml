@@ -22,9 +22,7 @@ jobs:
   build-and-push:
     name: Build and push image to GHCR
     needs:
-      - gitleaks
-      - go-security
-      - go-tests
+      - appsec-and-testing
     runs-on: ubuntu-latest
     permissions:
       contents: read
