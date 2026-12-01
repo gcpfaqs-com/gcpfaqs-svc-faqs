@@ -1,11 +1,13 @@
 start-db:
-	docker compose -f docker-compose.dev.yaml up -d
+	bash bin/database/start.sh
 
 stop-db:
-	docker compose -f docker-compose.dev.yaml down
+	bash bin/database/stop.sh
 
 start:
-	SERVER_ADDRESS=":8081" DATABASE_DSN="host=localhost port=5431 user=postgres password=postgres dbname=gcpfaqs-svc-faqs_test sslmode=disable" go run cmd/rest/main.go
+	SERVER_ADDRESS=":8081" DATABASE_DSN="host=localhost port=5431 user=postgres password=postgres dbname=gcpfaqs-svc-faqs_test sslmode=disable" \
+	bash bin/app/start.sh
 
-test:
-	go clean -testcache && go test  ./...
+tests:
+	POSTGRES_TEST_DSN="host=localhost port=5431 user=postgres password=postgres dbname=gcpfaqs-svc-faqs_test sslmode=disable" \
+	bash bin/app/tests.sh

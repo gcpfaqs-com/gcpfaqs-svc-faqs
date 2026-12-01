@@ -14,6 +14,7 @@ import (
 
 func TestPostgresFaqRepositoryCRUD(t *testing.T) {
 	dsn := os.Getenv("POSTGRES_TEST_DSN")
+	println("POSTGRES_TEST_DSN:", dsn)
 	if dsn == "" {
 		log.Fatal("set POSTGRES_TEST_DSN to run the PostgreSQL integration test")
 	}

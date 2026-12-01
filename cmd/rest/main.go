@@ -9,10 +9,11 @@ import (
 	"os"
 	"strings"
 
-	secretmanager "cloud.google.com/go/secretmanager/apiv1"
-	secretmanagerpb "cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
 	"gcpfaqs-svc-faqs/internal/infraestructure/persistence/postgres"
 	"gcpfaqs-svc-faqs/internal/infraestructure/rest"
+
+	secretmanager "cloud.google.com/go/secretmanager/apiv1"
+	secretmanagerpb "cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
