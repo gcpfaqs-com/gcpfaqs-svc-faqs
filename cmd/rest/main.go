@@ -9,8 +9,8 @@ import (
 	"os"
 	"strings"
 
-	"gcpfaqs-svc-faqs/internal/infraestructure/persistence/postgres"
-	"gcpfaqs-svc-faqs/internal/infraestructure/rest"
+	"gcpfaqs-svc-faqs/internal/infrastructure/persistence/postgres"
+	"gcpfaqs-svc-faqs/internal/infrastructure/rest"
 
 	secretmanager "cloud.google.com/go/secretmanager/apiv1"
 	secretmanagerpb "cloud.google.com/go/secretmanager/apiv1/secretmanagerpb"
