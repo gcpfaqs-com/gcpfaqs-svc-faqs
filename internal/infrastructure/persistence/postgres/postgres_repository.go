@@ -5,6 +5,7 @@ import (
 	"gcpfaqs-svc-faqs/internal/domain/models"
 	"gcpfaqs-svc-faqs/internal/domain/persistence"
 	"gcpfaqs-svc-faqs/internal/domain/types"
+	"time"
 
 	"gorm.io/gorm"
 )
@@ -22,6 +23,8 @@ type faqRecord struct {
 	VideoPlaylistID string   `gorm:"not null"`
 	Tags            []string `gorm:"serializer:json;not null"`
 	YoutubeID       string   `gorm:"not null"`
+	CreatedAt       string   `gorm:"not null"`
+	UpdatedAt       string   `gorm:"not null"`
 }
 
 func (faqRecord) TableName() string {
@@ -66,6 +69,8 @@ func (r *PostgresFaqRepository) Save(faq *models.Faq) error {
 		VideoPlaylistID: faq.VideoPlaylistID.Value(),
 		Tags:            faq.Tags.Value(),
 		YoutubeID:       faq.YoutubeID.Value(),
+		CreatedAt:       faq.CreatedAt.Format("2006-01-02 15:04:05"),
+		UpdatedAt:       faq.UpdatedAt.Format("2006-01-02 15:04:05"),
 	}
 
 	return r.db.Save(&payload).Error
@@ -127,6 +132,14 @@ func (r *PostgresFaqRepository) Get(id *types.ID) (*models.Faq, error) {
 	if err != nil {
 		return nil, err
 	}
+	createdAt, err := time.Parse("2006-01-02 15:04:05", payload.CreatedAt)
+	if err != nil {
+		return nil, err
+	}
+	updatedAt, err := time.Parse("2006-01-02 15:04:05", payload.UpdatedAt)
+	if err != nil {
+		return nil, err
+	}
 
 	return &models.Faq{
 		ID:              faqID,
@@ -137,6 +150,8 @@ func (r *PostgresFaqRepository) Get(id *types.ID) (*models.Faq, error) {
 		VideoPlaylistID: faqVideoPlaylistID,
 		Tags:            faqTags,
 		YoutubeID:       faqYoutubeID,
+		CreatedAt:       &createdAt,
+		UpdatedAt:       &updatedAt,
 	}, nil
 }
 
@@ -251,6 +266,15 @@ func (r *PostgresFaqRepository) List() ([]*models.Faq, error) {
 			return nil, err
 		}
 
+		faqCreatedAt, err := time.Parse("2006-01-02 15:04:05", payload.CreatedAt)
+		if err != nil {
+			return nil, err
+		}
+		faqUpdatedAt, err := time.Parse("2006-01-02 15:04:05", payload.UpdatedAt)
+		if err != nil {
+			return nil, err
+		}
+
 		faqs = append(faqs, &models.Faq{
 			ID:              faqID,
 			Title:           faqTitle,
@@ -260,6 +284,8 @@ func (r *PostgresFaqRepository) List() ([]*models.Faq, error) {
 			VideoPlaylistID: faqVideoPlaylistID,
 			Tags:            faqTags,
 			YoutubeID:       faqYoutubeID,
+			CreatedAt:       &faqCreatedAt,
+			UpdatedAt:       &faqUpdatedAt,
 		})
 	}
 

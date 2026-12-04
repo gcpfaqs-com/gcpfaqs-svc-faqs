@@ -5,6 +5,7 @@ import (
 	"log"
 	"os"
 	"testing"
+	"time"
 
 	"gcpfaqs-svc-faqs/internal/domain/models"
 
@@ -38,6 +39,7 @@ func TestPostgresFaqRepositoryCRUD(t *testing.T) {
 	}
 
 	repository := NewPostgresFaqRepository(db)
+	createdAt, updatedAt := time.Now(), time.Now()
 	faq, err := models.NewFaq(
 		"PostgreSQL repository test",
 		"Test content for PostgreSQL repository CRUD",
@@ -46,6 +48,8 @@ func TestPostgresFaqRepositoryCRUD(t *testing.T) {
 		"https://example.com/video",
 		"123e4567-e89b-42d3-a456-426614174000",
 		"test-youtube-id",
+		&createdAt,
+		&updatedAt,
 	)
 	if err != nil {
 		t.Fatalf("create test FAQ: %v", err)
@@ -82,6 +86,7 @@ func TestPostgresFaqRepositoryCRUD(t *testing.T) {
 		t.Fatalf("loaded FAQ does not match saved value: got %+v, want %+v", got, faq)
 	}
 
+	createdAt, updatedAt = time.Now(), time.Now()
 	updated, err := models.NewFaq(
 		"Updated PostgreSQL repository test",
 		"Updated test content for PostgreSQL repository CRUD",
@@ -90,6 +95,8 @@ func TestPostgresFaqRepositoryCRUD(t *testing.T) {
 		"https://example.com/updated-video",
 		"123e4567-e89b-42d3-a456-426614174001",
 		"updated-youtube-id",
+		&createdAt,
+		&updatedAt,
 	)
 	if err != nil {
 		t.Fatalf("create updated test FAQ: %v", err)

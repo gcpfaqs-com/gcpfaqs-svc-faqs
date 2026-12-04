@@ -3,6 +3,7 @@ package services
 import (
 	"gcpfaqs-svc-faqs/internal/domain/models"
 	"gcpfaqs-svc-faqs/internal/domain/persistence"
+	"time"
 )
 
 type SaveFaqUseCase struct {
@@ -16,7 +17,8 @@ func NewSaveFaqUseCase(repo persistence.FaqRepository) *SaveFaqUseCase {
 }
 
 func (uc *SaveFaqUseCase) Do(title, content, poster string, tags []string, videoURL, videoPlaylistID string, youtubeID string) (string, error) {
-	faq, err := models.NewFaq(title, content, poster, tags, videoURL, videoPlaylistID, youtubeID)
+	createdAt, updatedAt := time.Now(), time.Now()
+	faq, err := models.NewFaq(title, content, poster, tags, videoURL, videoPlaylistID, youtubeID, &createdAt, &updatedAt)
 	if err != nil {
 		return "", err
 	}

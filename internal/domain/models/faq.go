@@ -1,19 +1,24 @@
 package models
 
-import "gcpfaqs-svc-faqs/internal/domain/types"
+import (
+	"gcpfaqs-svc-faqs/internal/domain/types"
+	"time"
+)
 
 type Faq struct {
 	ID              *types.ID              `json:"id"`
 	Title           *types.Title           `json:"title"`
 	Content         *types.Content         `json:"content"`
 	Poster          *types.Poster          `json:"poster"`
+	Tags            *types.Tags            `json:"tags"`
 	VideoURL        *types.VideoURL        `json:"videoURL"`
 	VideoPlaylistID *types.VideoPlaylistID `json:"videoPlaylistID"`
-	Tags            *types.Tags            `json:"tags"`
 	YoutubeID       *types.YoutubeID       `json:"youtubeID"`
+	CreatedAt       *time.Time             `json:"createdAt"`
+	UpdatedAt       *time.Time             `json:"updatedAt"`
 }
 
-func NewFaq(title string, content string, poster string, tags []string, videoURL string, videoPlaylistID string, youtubeID string) (*Faq, error) {
+func NewFaq(title string, content string, poster string, tags []string, videoURL string, videoPlaylistID string, youtubeID string, createdAt *time.Time, updatedAt *time.Time) (*Faq, error) {
 	faqTitle, err := types.NewTitle(title)
 	if err != nil {
 		return nil, err
@@ -63,5 +68,7 @@ func NewFaq(title string, content string, poster string, tags []string, videoURL
 		VideoPlaylistID: faqVideoPlaylistID,
 		Tags:            faqTags,
 		YoutubeID:       faqYoutubeID,
+		CreatedAt:       createdAt,
+		UpdatedAt:       updatedAt,
 	}, nil
 }
